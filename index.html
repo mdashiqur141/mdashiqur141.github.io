@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Ashiqur Rahman | Business and Data Analyst</title>
+<meta name="description" content="Md Ashiqur Rahman: business and data analyst. Research and open-source tools in supply chain analytics, pricing, and health data privacy.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --paper: #ffffff;
+    --ink: #1f2328;
+    --muted: #5b6470;
+    --rule: #e2ddd3;
+    --accent: #7a1f2b;
+    --accent-soft: #f4e9ea;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a;
+      --paper: #1c1f23;
+      --ink: #e7e4dd;
+      --muted: #a0a7b1;
+      --rule: #30353c;
+      --accent: #e0969f;
+      --accent-soft: #2b2023;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus { text-decoration: underline; }
+  .layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 28px 64px;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 56px;
+  }
+  /* Sidebar */
+  .sidebar { position: sticky; top: 48px; align-self: start; }
+  .portrait {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 1px solid var(--rule);
+    display: block;
+  }
+  .sidebar h1 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin: 20px 0 4px;
+    font-weight: 600;
+  }
+  .role { color: var(--muted); margin: 0 0 4px; font-style: italic; }
+  .place { color: var(--muted); margin: 0 0 18px; font-family: var(--sans); font-size: 0.82rem; }
+  .links { list-style: none; padding: 0; margin: 0 0 24px; font-family: var(--sans); font-size: 0.9rem; }
+  .links li { margin: 6px 0; }
+  nav.toc { border-top: 1px solid var(--rule); padding-top: 16px; font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  nav.toc a { display: block; padding: 4px 0; color: var(--muted); }
+  nav.toc a:hover { color: var(--accent); text-decoration: none; }
+  /* Main */
+  main section { padding: 8px 0 28px; }
+  main h2 {
+    font-size: 1.05rem;
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin: 20px 0 18px;
+  }
+  main section:first-child h2 { margin-top: 0; }
+  p { margin: 0 0 14px; }
+  .interests { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); font-size: 0.82rem; }
+  .interests li { background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; }
+  ol.pubs { margin: 0; padding-left: 1.4em; }
+  ol.pubs li { margin-bottom: 16px; padding-left: 4px; }
+  .pub-title { font-weight: 600; }
+  .pub-authors { color: var(--muted); font-size: 0.95rem; }
+  .pub-authors strong { color: var(--ink); font-weight: 600; }
+  .pub-venue { font-style: italic; font-size: 0.95rem; }
+  .pub-year { font-style: normal; color: var(--muted); }
+  .entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+  .entry .when { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); padding-top: 5px; }
+  .entry h3 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+  .entry .org { color: var(--muted); font-style: italic; margin: 0 0 6px; font-size: 0.95rem; }
+  .entry ul { margin: 0; padding-left: 1.1em; font-size: 0.95rem; }
+  .repo-note { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+  .repos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .repo {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .repo h3 { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.95rem; margin: 0 0 6px; font-weight: 600; overflow-wrap: anywhere; }
+  .repo p { font-size: 0.9rem; line-height: 1.5; margin: 0 0 10px; }
+  .repo .meta { font-family: var(--sans); font-size: 0.76rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--rule); margin-top: 20px; padding-top: 16px; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px 48px; }
+    .sidebar { position: static; text-align: center; }
+    .portrait { margin: 0 auto; width: 160px; height: 160px; }
+    nav.toc { display: none; }
+    .repos { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <img class="portrait" src="assets/profile.webp" alt="Portrait of Md Ashiqur Rahman" width="200" height="200">
+    <h1>Md Ashiqur Rahman</h1>
+    <p class="role">Business and Data Analyst<br>Graduate Researcher</p>
+    <p class="place">Beaumont, Texas, USA</p>
+    <ul class="links">
+      <li><a href="https://github.com/mdashiqur141">GitHub: mdashiqur141</a></li>
+      <li><a href="https://scholar.google.com/citations?user=BUMPtsIAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/md-ashiqur-rahman-858033296/">LinkedIn</a></li>
+    </ul>
+    <nav class="toc" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#awards">Awards</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a business and data analyst with a Master of Science in Management Information Systems from Lamar University. My work is about turning operational data into decisions: gathering requirements, analysing data with SQL, Tableau, Power BI and Python, and reporting results that managers can act on.</p>
+      <p>My published research covers sustainable supply chain management, prescriptive analytics for business and healthcare, ERP and CRM integration, and privacy, consent and fraud detection in health information systems. The open-source tools below apply the same themes to public datasets.</p>
+      <ul class="interests" aria-label="Research interests">
+        <li>Supply chain analytics</li>
+        <li>Prescriptive analytics</li>
+        <li>Health information privacy</li>
+        <li>Healthcare fraud detection</li>
+        <li>Business intelligence</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li>
+          <div class="pub-title">AI-Powered Predictive and Prescriptive Analytics for Intelligent Healthcare Resource Optimization</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong></div>
+          <div class="pub-venue">International Journal of Business and Economics Insights, 6(01), 82&ndash;107 <span class="pub-year">(2026)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">The Impact of AI-Driven Prescriptive Analytics on Supply Chain Disruption Management and Operational Performance</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong></div>
+          <div class="pub-venue">American Journal of Data Science and Analytics, 7(01), 194&ndash;220 <span class="pub-year">(2026)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">A Meta-Analysis of ERP and CRM Integration Tools in Business Process Optimization</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong>, M. H. Zamil, A. B. Hoque</div>
+          <div class="pub-venue">ASRC Procedia: Global Perspectives in Science and Scholarship, 1(1), 1&ndash;35 <span class="pub-year">(2025)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">The Impact of Machine Learning on Prescriptive Analytics for Optimized Business Decision-Making</div>
+          <div class="pub-authors">Anjuman Ara, Md Abdul Ahad Maraj, <strong>Md Ashiqur Rahman</strong>, Md Hasanujjaman Bari</div>
+          <div class="pub-venue">International Journal of Management Information Systems and Data Science <span class="pub-year">(2024)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">Innovative Approaches to Sustainable Supply Chain Management in the Manufacturing Industry: A Systematic Literature Review</div>
+          <div class="pub-authors">Hasib Ahmed, Mahboob Al Bashar, Md Abu Taher, <strong>Md Ashiqur Rahman</strong></div>
+          <div class="pub-venue">Global Mainstream Journal of Innovation, Engineering &amp; Emerging Technology <span class="pub-year">(2024)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">Addressing Privacy and Ethical Considerations in Health Information Management Systems (HIMS)</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong>, Md Majadul Islam Jim, Anisuzzaman, Mahbub Hasan</div>
+          <div class="pub-venue">International Journal of Health and Medical, 1(2), 1&ndash;13 <span class="pub-year">(2024)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">A Framework for Patient-Centric Consent Management Using Blockchain Smart Contracts in Predictive Analysis for Healthcare Industry</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong>, Mahmudul Hasan, Md Mostafizur Rahman, Momotaj</div>
+          <div class="pub-venue">International Journal of Health Systems and Medical Sciences, 3(3), 45&ndash;59 <span class="pub-year">(2024)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">Patient Care and Financial Integrity in Healthcare Billing through Advanced Fraud Detection Systems</div>
+          <div class="pub-authors">Md Shamsul Alam Mazumder, <strong>Md Ashiqur Rahman</strong>, Dipen Chakraborty</div>
+          <div class="pub-venue">Academic Journal on Business Administration, Innovation &amp; Sustainability <span class="pub-year">(2024)</span></div>
+        </li>
+        <li>
+          <div class="pub-title">Customer Engagement Strategy: A Study on Some Selected Companies in Bangladesh</div>
+          <div class="pub-authors"><strong>Md Ashiqur Rahman</strong></div>
+          <div class="pub-venue">United International University (undergraduate project) <span class="pub-year">(2020)</span></div>
+        </li>
+      </ol>
+      <p>Citation counts and full records are on <a href="https://scholar.google.com/citations?user=BUMPtsIAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    </section>
+
+    <section id="software">
+      <h2>Software</h2>
+      <p class="repo-note" id="repo-note">Loading repositories from GitHub&hellip;</p>
+      <div class="repos" id="repos"></div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="when">Feb 2025 &ndash; present</div>
+        <div>
+          <h3>Product Specialist</h3>
+          <p class="org">Paramount Nissan of Texas, LLC &middot; Silsbee, Texas</p>
+          <ul>
+            <li>Use CRM data to support sales and marketing.</li>
+            <li>Analyse customer feedback to improve products and service.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Aug 2024 &ndash; Oct 2024</div>
+        <div>
+          <h3>Business Analyst</h3>
+          <p class="org">Upskill Consultancy &middot; New York, USA</p>
+          <ul>
+            <li>Analysed customer data to support retention work.</li>
+            <li>Wrote technical specifications for data projects and led user acceptance testing.</li>
+            <li>Built dashboards, visualisations and reports.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Jan 2020 &ndash; Aug 2022</div>
+        <div>
+          <h3>Senior Data Analyst</h3>
+          <p class="org">Shafee IT &middot; Dhaka, Bangladesh</p>
+          <ul>
+            <li>Led data analysis to identify business trends across departments.</li>
+            <li>Designed data pipelines and dashboards for key performance metrics.</li>
+            <li>Applied predictive and prescriptive analytics to revenue forecasting and resource allocation.</li>
+            <li>Trained and mentored junior analysts.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Feb 2018 &ndash; Dec 2019</div>
+        <div>
+          <h3>Executive Market Analyst</h3>
+          <p class="org">KJ Properties Ltd. &middot; Dhaka, Bangladesh</p>
+          <ul>
+            <li>Conducted market research and competitive analysis in the real estate sector.</li>
+            <li>Monitored campaign performance and reported market analysis to senior management.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">Aug 2022 &ndash; Dec 2024</div>
+        <div>
+          <h3>Master of Science in Management Information Systems</h3>
+          <p class="org">Lamar University &middot; Beaumont, Texas, USA</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2015 &ndash; 2020</div>
+        <div>
+          <h3>Bachelor of Business Administration in Marketing</h3>
+          <p class="org">United International University &middot; Dhaka, Bangladesh</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards</h2>
+      <div class="entry">
+        <div class="when">2020</div>
+        <div><h3>Best Commercial Idea Generation Campaigner</h3></div>
+      </div>
+      <div class="entry">
+        <div class="when">2019</div>
+        <div><h3>Best Executive in Market Analysis</h3></div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year">2026</span> Md Ashiqur Rahman. Repository list loaded live from <a href="https://github.com/mdashiqur141">GitHub</a>.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var USER = 'mdashiqur141';
+  // Summaries shown for each repository; the list of repositories itself comes from GitHub.
+  var SUMMARY = {
+    'access-log-auditor': 'Parses sshd authentication logs and reports the access patterns an auditor should look at first, such as password-guessing bursts and a successful login after repeated failures.',
+    'churn-action-planner': 'Predicts which customers are likely to leave and turns the prediction into a costed contact list for a retention team.',
+    'inventory-policy-optimizer': 'Turns product sales history into stock rules: ABC class, order quantity, reorder point and safety stock, checked on held-out weeks.',
+    'manufacturing-demand-forecaster': 'Backtests five forecasting methods on the US Census manufacturing survey and produces a 12-month forecast with an error band.',
+    'phi-deid-checker': 'Screens a CSV for columns that look like HIPAA Safe Harbor identifiers before a de-identified extract is shared.',
+    'price-elasticity-recommender': 'Estimates price elasticity per product from sales transactions and suggests which products are worth a price test.',
+    'process-bottleneck-miner': 'Builds an event log from milestone dates and reports which stage of an approval process accounts for most of the waiting time.',
+    'reid-risk-scorer': 'Measures re-identification risk in a de-identified table (k-anonymity, uniqueness, l-diversity) and searches for columns to coarsen.',
+    'supplier-emissions-screening': 'Spend-based screening estimate of Scope 3 purchased-goods emissions, ranking industries and suppliers to follow up first.',
+    'tri-waste-benchmark': 'Benchmarks industrial facilities on chemical waste handling using the US EPA Toxics Release Inventory.'
+  };
+  var box = document.getElementById('repos');
+  var note = document.getElementById('repo-note');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function card(name, url, text, meta) {
+    var el = document.createElement('article');
+    el.className = 'repo';
+    var h = document.createElement('h3');
+    var a = document.createElement('a');
+    a.href = url; a.textContent = name;
+    h.appendChild(a); el.appendChild(h);
+    if (text) { var p = document.createElement('p'); p.textContent = text; el.appendChild(p); }
+    if (meta) { var m = document.createElement('div'); m.className = 'meta'; m.textContent = meta; el.appendChild(m); }
+    box.appendChild(el);
+  }
+
+  function fallback() {
+    box.textContent = '';
+    Object.keys(SUMMARY).sort().forEach(function (name) {
+      card(name, 'https://github.com/' + USER + '/' + name, SUMMARY[name], 'Python');
+    });
+    note.textContent = 'Could not reach GitHub just now; showing the saved list.';
+  }
+
+  fetch('https://api.github.com/users/' + USER + '/repos?per_page=100&sort=full_name')
+    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(function (repos) {
+      repos = repos.filter(function (r) { return !r.fork && r.name !== USER + '.github.io' && r.name !== USER; });
+      if (!repos.length) { fallback(); return; }
+      box.textContent = '';
+      repos.forEach(function (r) {
+        var parts = [];
+        if (r.language) { parts.push(r.language); }
+        if (r.pushed_at) { parts.push('updated ' + new Date(r.pushed_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })); }
+        card(r.name, r.html_url, SUMMARY[r.name] || r.description || '', parts.join(' \u00b7 '));
+      });
+      note.textContent = repos.length + ' public repositories, loaded live from github.com/' + USER + '.';
+    })
+    .catch(fallback);
+})();
+</script>
+</body>
+</html>
